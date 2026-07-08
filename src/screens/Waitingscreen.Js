@@ -1,0 +1,19 @@
+import React from 'react';
+import { View, Text, StyleSheet, Button } from 'react-native';
+import auth from '@react-native-firebase/auth';
+
+export default function WaitingScreen() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>⏳ Under Review</Text>
+      <Text style={styles.text}>Your vehicle documents are being checked by the admin team.</Text>
+      <Button title="Log Out" color="red" onPress={() => auth().signOut()} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, backgroundColor: '#fff' },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10 },
+  text: { fontSize: 16, textAlign: 'center', color: '#666', marginBottom: 20 }
+});

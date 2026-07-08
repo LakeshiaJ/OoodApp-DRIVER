@@ -117,3 +117,16 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+apply plugin: "com.google.gms.google-services"
+
+
+subprojects {
+    plugins.withType(org.gradle.api.plugins.JavaPlugin) {
+        extensions.configure(org.gradle.api.plugins.JavaPluginExtension) {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(17)
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465454922226",
+    "project_id": "ood-drivers-app",
+    "storage_bucket": "ood-drivers-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465454922226:android:9a41e60df8ae288397136b",
+        "android_client_info": {
+          "package_name": "com.oooddriversapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9sAsS2Q2BNQRdvuNiIHfvqAh9qUdvts0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
