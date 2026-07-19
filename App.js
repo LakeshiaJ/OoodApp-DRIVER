@@ -1,11 +1,10 @@
 import React from 'react';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { registerRootComponent } from 'expo';
 import AppNavigator from './src/navigation/AppNavigator';
 
-export default function App() {
-  return (
-    <SafeAreaProvider>
-      <AppNavigator />
-    </SafeAreaProvider>
-  );
+function App() {
+  return <AppNavigator />;
 }
+
+// This line registers the "main" component and fixes your error!
+registerRootComponent(App);

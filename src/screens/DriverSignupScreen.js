@@ -9,7 +9,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
-import firestore from '@react-native-firebase/firestore';
+import { db as firestore } from '../firebaseConfig';
 
 export function validateDriverSignup({ fullName, phoneNumber, vehicleType, licensePlate }) {
   const trimmedName = fullName?.trim() || '';

@@ -1,4 +1,18 @@
 {
-  "name": "OoodDriversApp",
-  "displayName": "OoodDriversApp"
+  "expo": {
+    "name": "OoodDriversApp",
+    "slug": "OoodDriversApp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.yourusername.oooddriversapp"
+    },
+    "web": {
+      "favicon": ""
+    }
+  }
 }
