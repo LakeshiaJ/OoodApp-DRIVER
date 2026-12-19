@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
-import { DriverRegistrationData } from '../DriverOnboarding';
+import { DriverRegistrationData } from '../screens/DriverOnboarding';
 
 interface Step3Props {
   data: DriverRegistrationData;
@@ -33,15 +33,15 @@ const Step3VehicleInfo: React.FC<Step3Props> = ({
   const validateStep = () => {
     const newErrors: { [key: string]: string } = {};
 
-    if (!data.vehicleManufacturer.trim()) {
+  if (!data?.vehicleManufacturer?.trim()) {
       newErrors.vehicleManufacturer = 'Vehicle make is required';
     }
 
-    if (!data.vehicleModel.trim()) {
+    if (!data?.vehicleModel?.trim()) {
       newErrors.vehicleModel = 'Vehicle model is required';
     }
 
-    if (!data.vehicleYear.trim()) {
+    if (!data?.vehicleYear?.trim()) {
       newErrors.vehicleYear = 'Vehicle year is required';
     } else if (!/^\d{4}$/.test(data.vehicleYear)) {
       newErrors.vehicleYear = 'Please enter a valid year (YYYY)';
@@ -51,11 +51,11 @@ const Step3VehicleInfo: React.FC<Step3Props> = ({
       newErrors.vehicleYear = 'Please enter a valid vehicle year';
     }
 
-    if (!data.vehicleType) {
+    if (!data?.vehicleType) {
       newErrors.vehicleType = 'Vehicle type is required';
     }
 
-    if (!data.vehicleRegistration.trim()) {
+    if (!data?.vehicleRegistration?.trim()) {
       newErrors.vehicleRegistration = 'License plate number is required';
     } else if (!/^[A-Z0-9]{3,8}$/.test(data.vehicleRegistration.toUpperCase())) {
       newErrors.vehicleRegistration = 'Please enter a valid license plate';

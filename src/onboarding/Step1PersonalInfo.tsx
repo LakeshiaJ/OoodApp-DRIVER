@@ -9,7 +9,9 @@ import {
   Alert,
   Platform,
 } from 'react-native';
-import { DriverRegistrationData } from '../DriverOnboarding';
+// @ts-ignore - expo-image-picker must be installed in the project dependencies.
+import * as ImagePicker from 'expo-image-picker';
+import { DriverRegistrationData } from '../screens/DriverOnboarding';
 
 interface Step1Props {
   data: DriverRegistrationData;
@@ -31,26 +33,25 @@ const Step1PersonalInfo: React.FC<Step1Props> = ({
   const validateStep = () => {
     const newErrors: { [key: string]: string } = {};
 
-    if (!data.firstName.trim()) {
+   if (!data?.firstName?.trim()) {
       newErrors.firstName = 'First name is required';
     }
-    if (!data.lastName.trim()) {
+    if (!data?.lastName?.trim()) {
       newErrors.lastName = 'Last name is required';
     }
-    if (!data.email.trim()) {
+    if (!data?.email?.trim()) {
       newErrors.email = 'Email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-      newErrors.email = 'Please enter a valid email address';
+      newErrors.email = 'Please enter a valid email';
     }
-    if (!data.phoneNumber.trim()) {
+   if (!data?.phoneNumber?.trim()) {
       newErrors.phoneNumber = 'Phone number is required';
-    } else if (!/^\d{10,}$/.test(data.phoneNumber.replace(/\D/g, ''))) {
+    } else if (!/^\+?\d{9,15}$/.test(data.phoneNumber.replace(/[\s-]/g, ''))) {
       newErrors.phoneNumber = 'Please enter a valid phone number';
     }
     if (!profilePhotoUri) {
       newErrors.profilePhoto = 'Profile photo is required';
     }
-
     updateErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -58,32 +59,31 @@ const Step1PersonalInfo: React.FC<Step1Props> = ({
   React.useEffect(() => {
     validateStep();
   }, [data.firstName, data.lastName, data.email, data.phoneNumber, profilePhotoUri]);
+const handlePickProfilePhoto = async () => {
+    try {
+      if (Platform.OS !== 'web') {
+        const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (status !== 'granted') {
+          Alert.alert('Permission needed', 'Please allow photo library access to upload a profile photo.');
+          return;
+        }
+      }
 
-  const handlePickProfilePhoto = () => {
-    // Placeholder for image picker functionality
-    Alert.alert(
-      'Select Profile Photo',
-      'Choose from camera or gallery',
-      [
-        {
-          text: 'Take Photo',
-          onPress: () => {
-            // Camera logic would go here
-            setProfilePhotoUri('https://via.placeholder.com/200?text=Profile+Photo');
-            updateField('profilePhotoUrl', 'https://via.placeholder.com/200?text=Profile+Photo');
-          },
-        },
-        {
-          text: 'Choose from Gallery',
-          onPress: () => {
-            // Gallery picker logic would go here
-            setProfilePhotoUri('https://via.placeholder.com/200?text=Gallery+Photo');
-            updateField('profilePhotoUrl', 'https://via.placeholder.com/200?text=Gallery+Photo');
-          },
-        },
-        { text: 'Cancel', style: 'cancel' },
-      ]
-    );
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.8,
+      });
+
+      if (!result.canceled && result.assets && result.assets.length > 0) {
+        const uri = result.assets[0].uri;
+        setProfilePhotoUri(uri);
+        updateField('profilePhotoUrl', uri);
+      }
+    } catch (error) {
+      console.error('Error picking profile photo:', error);
+    }
   };
 
   return (

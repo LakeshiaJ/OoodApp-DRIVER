@@ -83,11 +83,12 @@ interface FormErrors {
   [key: string]: string;
 }
 
-interface DriverRegistrationData {
+export interface DriverRegistrationData {
   personalInfo?: any;
   licenseInfo?: any;
   vehicleInfo?: any;
   addressInfo?: any;
+  [key: string]: any;
 }
 
 interface RegistrationState {
@@ -130,53 +131,76 @@ export default function DriverOnboarding() {
   const [state, dispatch] = useReducer(registrationReducer, initialState);
   const [currentStep, setCurrentStep] = useState(1);
 
+ const updateField = (field: string, value: any) => {
+    dispatch({ type: 'UPDATE_FIELD', field, data: value });
+  };
+
+  const updateErrors = (errors: FormErrors) => {
+    dispatch({ type: 'UPDATE_ERRORS', errors });
+  };
+
   const renderStep = () => {
+    const stepProps = {
+      data: state.data || {},
+      errors: state.errors || {},
+      updateField,
+      updateErrors,
+      dispatch,
+    };
+
     switch (currentStep) {
       case 1:
-        return <Step1PersonalInfo data={state.data.personalInfo} dispatch={dispatch} />;
+        return <Step1PersonalInfo {...stepProps} />;
       case 2:
-        return <Step2LicenseInfo data={state.data.licenseInfo} dispatch={dispatch} />;
+        return <Step2LicenseInfo {...stepProps} />;
       case 3:
-        return <Step3VehicleInfo data={state.data.vehicleInfo} dispatch={dispatch} />;
+        return <Step3VehicleInfo {...stepProps} />;
       case 4:
-        return <Step4AddressInfo data={state.data.addressInfo} dispatch={dispatch} />;
+        return <Step4AddressInfo {...stepProps} />;
       case 5:
-        return <Step5VerificationReview data={state.data} dispatch={dispatch} />;
+        return <Step5VerificationReview {...stepProps} />;
       default:
-        return <Step1PersonalInfo data={state.data.personalInfo} dispatch={dispatch} />;
+        return <Step1PersonalInfo {...stepProps} />;
     }
   };
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.flex}>
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <Text style={styles.title}>Driver Onboarding</Text>
-          <Text style={styles.subtitle}>Step {currentStep} of 5</Text>
-          
-          <View style={styles.stepContainer}>
-            {renderStep()}
+return (
+   <View style={[styles.container, { flex: 1, minHeight: 0 }, Platform.OS === 'web' && { height: '100vh' as any }]}>
+  <KeyboardAvoidingView
+    style={[styles.keyboardView, { flex: 1, minHeight: 0 }]}
+    behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+  >
+    <ScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={[styles.scrollContent, { flexGrow: 1, paddingBottom: 40 }]}
+      keyboardShouldPersistTaps="handled"
+    >
+          <View style={styles.header}>
+            <Text style={styles.title}>Driver Onboarding</Text>
+            <Text style={styles.subtitle}>Step {currentStep} of 5</Text>
           </View>
 
-          <View style={styles.buttonRow}>
-            {currentStep > 1 && (
-              <TouchableOpacity style={styles.backButton} onPress={() => setCurrentStep(currentStep - 1)}>
-                <Text style={styles.buttonText}>Back</Text>
-              </TouchableOpacity>
-            )}
-            {currentStep < 5 ? (
-              <TouchableOpacity style={styles.nextButton} onPress={() => setCurrentStep(currentStep + 1)}>
-                <Text style={styles.buttonText}>Next</Text>
-              </TouchableOpacity>
-            ) : (
-              <TouchableOpacity style={styles.submitButton} onPress={() => console.log('Submit Registration', state.data)}>
-                <Text style={styles.buttonText}>Submit Application</Text>
-              </TouchableOpacity>
-            )}
-          </View>
+          {renderStep()}
         </ScrollView>
+
+        <View style={styles.buttonRow}>
+    {currentStep > 1 && (
+            <TouchableOpacity style={styles.backButton} onPress={() => setCurrentStep(currentStep - 1)}>
+              <Text style={styles.backButtonText}>Back</Text>
+            </TouchableOpacity>
+          )}
+          {currentStep < 5 ? (
+            <TouchableOpacity style={styles.nextButton} onPress={() => setCurrentStep(currentStep + 1)}>
+              <Text style={styles.buttonText}>Next</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity style={styles.submitButton} onPress={() => navigation.navigate('Waitingscreen')}>
+              <Text style={styles.buttonText}>Submit Application</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -185,60 +209,69 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
   },
-  flex: {
+  keyboardView: {
     flex: 1,
   },
   scrollContent: {
+    flexGrow: 1,
     padding: 20,
+    paddingBottom: 24,
+  },
+  header: {
+    marginBottom: 20,
     alignItems: 'center',
   },
   title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginTop: 20,
-    color: '#333',
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#111827',
   },
   subtitle: {
-    fontSize: 16,
-    color: '#666',
-    marginVertical: 10,
-  },
-  stepContainer: {
-    width: '100%',
-    minHeight: 300,
-    marginVertical: 20,
+    fontSize: 14,
+    color: '#6B7280',
+    marginTop: 4,
   },
   buttonRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '100%',
-    marginTop: 20,
+    gap: 12,
+    padding: 16,
+    backgroundColor: '#fff',
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
   },
   backButton: {
-    backgroundColor: '#999',
-    padding: 15,
-    borderRadius: 8,
     flex: 1,
-    marginRight: 10,
+    backgroundColor: '#F3F4F6',
+    paddingVertical: 14,
+    borderRadius: 8,
     alignItems: 'center',
   },
+  backButtonText: {
+    color: '#374151',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   nextButton: {
-    backgroundColor: '#007AFF',
-    padding: 15,
-    borderRadius: 8,
     flex: 1,
+    backgroundColor: '#2563EB',
+    paddingVertical: 14,
+    borderRadius: 8,
     alignItems: 'center',
   },
   submitButton: {
-    backgroundColor: '#34C759',
-    padding: 15,
-    borderRadius: 8,
     flex: 1,
+    backgroundColor: '#16A34A',
+    paddingVertical: 14,
+    borderRadius: 8,
     alignItems: 'center',
   },
   buttonText: {
-    color: '#fff',
-    fontWeight: 'bold',
+    color: '#FFFFFF',
     fontSize: 16,
+    fontWeight: '600',
   },
 });
+
+
+ 

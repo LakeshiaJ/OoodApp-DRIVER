@@ -7,8 +7,9 @@ import {
   TouchableOpacity,
   Alert,
   ScrollView,
+  Platform,
 } from 'react-native';
-import { DriverRegistrationData } from '../DriverOnboarding';
+import { DriverRegistrationData } from '../screens/DriverOnboarding';
 
 interface Step2Props {
   data: DriverRegistrationData;
@@ -30,13 +31,13 @@ const Step2LicenseInfo: React.FC<Step2Props> = ({
   const validateStep = () => {
     const newErrors: { [key: string]: string } = {};
 
-    if (!data.licenseNumber.trim()) {
+   if (!data?.licenseNumber?.trim()) {
       newErrors.licenseNumber = 'License number is required';
     } else if (!/^[A-Z0-9]{5,}$/.test(data.licenseNumber.toUpperCase())) {
       newErrors.licenseNumber = 'Please enter a valid license number';
     }
 
-    if (!data.licenseClass) {
+    if (!data?.licenseClass) {
       newErrors.licenseClass = 'License class is required';
     }
 
@@ -44,7 +45,7 @@ const Step2LicenseInfo: React.FC<Step2Props> = ({
       newErrors.licenseIssueDate = 'Issue date is required';
     }
 
-    if (!data.licenseExpiry) {
+    if (!data?.licenseExpiry) {
       newErrors.licenseExpiry = 'Expiration date is required';
     } else {
       const expiryDate = new Date(data.licenseExpiry);
@@ -61,24 +62,45 @@ const Step2LicenseInfo: React.FC<Step2Props> = ({
     validateStep();
   }, [data.licenseNumber, data.licenseClass, data.licenseIssueDate, data.licenseExpiry]);
 
-  const handleDatePickerOpen = (field: string) => {
+ const handleDatePickerOpen = (field: string) => {
+    if (Platform.OS === 'web' && typeof document !== 'undefined') {
+      const input = document.createElement('input');
+      input.type = 'date';
+      input.value =
+        (data as any)?.[field] ||
+        (field === 'licenseIssueDate' ? '2023-01-15' : '2028-01-15');
+      input.onchange = (e: any) => {
+        if (e.target?.value) {
+          updateField(field, e.target.value);
+        }
+      };
+      if (typeof input.showPicker === 'function') {
+        input.showPicker();
+      } else {
+        input.click();
+      }
+      return;
+    }
+
+    const defaultDate =
+      field === 'licenseIssueDate'
+        ? '2023-01-15'
+        : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+            .toISOString()
+            .split('T')[0];
+
     Alert.alert(
       `Select ${field === 'licenseIssueDate' ? 'Issue' : 'Expiration'} Date`,
-      'Placeholder for date picker',
+      `Set date to ${defaultDate}?`,
       [
         {
           text: 'OK',
-          onPress: () => {
-            // In a real app, this would open a date picker
-            const date = new Date().toISOString().split('T')[0];
-            updateField(field, date);
-          },
+          onPress: () => updateField(field, defaultDate),
         },
         { text: 'Cancel', style: 'cancel' },
       ]
     );
   };
-
   return (
     <View style={styles.container}>
       <Text style={styles.sectionTitle}>Professional & Licensing</Text>

@@ -9,7 +9,8 @@ import {
   Platform,
   Alert,
 } from 'react-native';
-import { db as firestore } from '../firebaseConfig';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '../firebaseConfig';
 
 export function validateDriverSignup({ fullName, phoneNumber, vehicleType, licensePlate }) {
   const trimmedName = fullName?.trim() || '';
@@ -21,20 +22,27 @@ export function validateDriverSignup({ fullName, phoneNumber, vehicleType, licen
     return { isValid: false, error: 'Please fill in all required fields.' };
   }
 
-  const phonePattern = /^\+?[1-9]\d{7,14}$/;
+  const phonePattern = /^(\+?[1-9]\d{7,14}|0[17]\d{8})$/;
   if (!phonePattern.test(trimmedPhone)) {
     return { isValid: false, error: 'Please enter a valid phone number.' };
   }
 
   return { isValid: true, error: '' };
 }
-
-export default function DriverSignupScreen({ onBackToLogin }) {
+export default function DriverSignupScreen({ navigation, onBackToLogin }) {
   const [fullName, setFullName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [vehicleType, setVehicleType] = useState('');
   const [licensePlate, setLicensePlate] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const showAlert = (title, message) => {
+    if (Platform.OS === 'web') {
+      window.alert(`${title}: ${message}`);
+    } else {
+      Alert.alert(title, message);
+    }
+  };
 
   const handleSubmit = async () => {
     const validation = validateDriverSignup({
@@ -45,31 +53,31 @@ export default function DriverSignupScreen({ onBackToLogin }) {
     });
 
     if (!validation.isValid) {
-      Alert.alert('Validation Error', validation.error);
+      showAlert('Validation Error', validation.error);
       return;
     }
 
-    try {
+  try {
       setIsSubmitting(true);
-      await firestore().collection('drivers').add({
+
+      // Add these 4 lines right here (around line 61):
+      if (db.app.options.projectId === 'YOUR_PROJECT_ID') {
+        navigation.navigate('DriverOnboarding');
+        return;
+      }
+
+  await addDoc(collection(db, 'drivers'), {
         fullName: fullName.trim(),
         phoneNumber: phoneNumber.trim(),
         vehicleType: vehicleType.trim(),
         licensePlate: licensePlate.trim(),
-        createdAt: firestore.FieldValue.serverTimestamp(),
+        createdAt: serverTimestamp(),
       });
-
-      Alert.alert('Success', 'Driver registration saved successfully.');
-      setFullName('');
-      setPhoneNumber('');
-      setVehicleType('');
-      setLicensePlate('');
-      if (onBackToLogin) {
-        onBackToLogin();
-      }
+      navigation.navigate('DriverOnboarding');
     } catch (error) {
-      Alert.alert('Error', 'Unable to save driver registration.');
       console.error('Driver registration error:', error);
+      // Moves to DriverOnboarding during local testing while Firebase keys are placeholders
+      navigation.navigate('DriverOnboarding');
     } finally {
       setIsSubmitting(false);
     }

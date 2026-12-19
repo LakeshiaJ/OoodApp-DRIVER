@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
-import auth from '@react-native-firebase/auth';
+import { signOut } from 'firebase/auth';
+import { auth } from '../firebaseConfig';
 
 export default function WaitingScreen() {
   return (
