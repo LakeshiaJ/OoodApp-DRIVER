@@ -118,7 +118,7 @@ export default function DriverSignupScreen({ navigation, onLoginSuccess }) {
     >
       <View style={styles.heroSection}>
         <View style={styles.logoCircle}>
-          <Text style={styles.logoText}>OD</Text>
+          <Text style={styles.logoText}>JD</Text>
         </View>
         <Text style={styles.title}>
           {isLoginMode ? 'Driver Login' : 'Create Driver Account'}

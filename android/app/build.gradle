@@ -86,9 +86,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.yourusername.oooddriversapp'
+   namespace 'com.jolinacodeworks.jolidriver'
     defaultConfig {
-        applicationId 'com.yourusername.oooddriversapp'
+        applicationId 'com.jolinacodeworks.jolidriver'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

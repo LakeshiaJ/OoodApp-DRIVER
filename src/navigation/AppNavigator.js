@@ -48,7 +48,7 @@ export default function AppNavigator() {
                 <DriverSignupScreen
                   {...props}
                   onLoginSuccess={(loggedInUser) =>
-                    setUser(loggedInUser || { email: 'driver@oood.app' })
+                    setUser(loggedInUser || { email: 'driver@joli.app' })
                   }
                 />
               )}

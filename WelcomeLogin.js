@@ -19,9 +19,9 @@ export default function WelcomeLogin({ onCreateAccount }) {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.heroSection}>
         <View style={styles.logoCircle}>
-          <Text style={styles.logoText}>OD</Text>
+          <Text style={styles.logoText}>JD</Text>
         </View>
-        <Text style={styles.title}>Welcome to Oood Drivers</Text>
+        <Text style={styles.title}>Welcome to Jo-li Drivers</Text>
         <Text style={styles.subtitle}>
           Sign in to continue managing your trips and deliveries.
         </Text>

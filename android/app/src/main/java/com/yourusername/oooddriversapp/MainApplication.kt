@@ -1,4 +1,4 @@
-package com.yourusername.oooddriversapp
+package com.jolinacodeworks.jolidriver
 
 import android.app.Application
 import android.content.res.Configuration

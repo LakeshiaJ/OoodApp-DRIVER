@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "OoodDriversApp",
-    "slug": "OoodDriversApp",
+    "name": "Jo-liDriversApp",
+    "slug": "Jo-liDriversApp",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -9,13 +9,14 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.yourusername.oooddriversapp"
+      "package": "com.jolinacodeworks.jolidriver"
     },
     "web": {
       "favicon": ""
     },
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-splash-screen"
     ]
   }
 }
