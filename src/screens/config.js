@@ -1,0 +1,1 @@
+export const BACKEND_URL = 'https://devtunnels.ms'; // https://1dp44q64-8080.eun1.devtunnels.ms/
